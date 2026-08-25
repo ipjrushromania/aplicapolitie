@@ -1,1 +1,364 @@
 
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Aplică în Poliția Română</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Inter", sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(20, 70, 130, 0.25), transparent 40%),
+        #080d14;
+      color: white;
+      padding: 40px 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .logo {
+      width: 80px;
+      height: 80px;
+      margin: auto;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      background: linear-gradient(145deg, #174c88, #0b2748);
+      border: 2px solid #3b82d0;
+
+      font-size: 35px;
+      box-shadow: 0 0 35px rgba(40, 120, 220, 0.25);
+    }
+
+    h1 {
+      margin-top: 18px;
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .subtitle {
+      margin-top: 8px;
+      color: #8997a8;
+      font-size: 14px;
+    }
+
+    .form-box {
+      background: rgba(15, 23, 34, 0.96);
+      border: 1px solid #253548;
+      border-radius: 14px;
+      padding: 30px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .section-title {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 24px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+      color: #4d9bea;
+    }
+
+    .field {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #d7e0ea;
+      text-transform: uppercase;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid #2b3d52;
+      border-radius: 8px;
+      background: #0a111b;
+      color: white;
+      padding: 13px 14px;
+      font-family: "Inter", sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #3988d8;
+      box-shadow: 0 0 0 3px rgba(57, 136, 216, 0.1);
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .submit {
+      width: 100%;
+      margin-top: 5px;
+      padding: 15px;
+      border: none;
+      border-radius: 8px;
+
+      background: linear-gradient(135deg, #1765b3, #2486df);
+
+      color: white;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      text-transform: uppercase;
+
+      transition: 0.2s;
+    }
+
+    .submit:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 25px rgba(36, 134, 223, 0.25);
+    }
+
+    .back {
+      display: block;
+      margin-top: 20px;
+      text-align: center;
+      color: #8291a3;
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    .back:hover {
+      color: white;
+    }
+
+    .required {
+      color: #4d9bea;
+    }
+
+    #message {
+      display: none;
+      margin-top: 20px;
+      padding: 14px;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    #message.success {
+      display: block;
+      background: rgba(30, 140, 80, 0.15);
+      border: 1px solid #237b4b;
+      color: #67d99a;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 25px 15px;
+      }
+
+      h1 {
+        font-size: 32px;
+      }
+
+      .form-box {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="header">
+
+      <div class="logo">
+        ★
+      </div>
+
+      <h1>Aplică în Poliția Română</h1>
+
+      <p class="subtitle">
+        Completează formularul de mai jos pentru a trimite aplicația.
+      </p>
+
+    </div>
+
+    <div class="form-box">
+
+      <div class="section-title">
+        Datele candidatului
+      </div>
+
+      <form id="applicationForm">
+
+        <div class="field">
+          <label for="discord">
+            Discord ID <span class="required">*</span>
+          </label>
+
+          <input
+            type="text"
+            id="discord"
+            name="discord"
+            placeholder="Ex: 123456789012345678"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="realName">
+            Nume real <span class="required">*</span>
+          </label>
+
+          <input
+            type="text"
+            id="realName"
+            name="realName"
+            placeholder="Numele și prenumele tău"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="gameName">
+            Nume după joc <span class="required">*</span>
+          </label>
+
+          <input
+            type="text"
+            id="gameName"
+            name="gameName"
+            placeholder="Numele personajului"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="gameId">
+            ID după joc <span class="required">*</span>
+          </label>
+
+          <input
+            type="text"
+            id="gameId"
+            name="gameId"
+            placeholder="ID-ul personajului"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="age">
+            Vârsta reală <span class="required">*</span>
+          </label>
+
+          <input
+            type="number"
+            id="age"
+            name="age"
+            placeholder="Ex: 18"
+            min="13"
+            max="100"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="reason">
+            De ce vrei să intri în Poliție? <span class="required">*</span>
+          </label>
+
+          <textarea
+            id="reason"
+            name="reason"
+            placeholder="Scrie aici motivul pentru care dorești să faci parte din Poliția Română..."
+            required
+          ></textarea>
+        </div>
+
+        <button type="submit" class="submit">
+          TRIMITE APLICAȚIA
+        </button>
+
+      </form>
+
+      <div id="message"></div>
+
+    </div>
+
+    <a
+      class="back"
+      href="https://ipjrushromania.github.io/"
+    >
+      ← Înapoi la HUB MAI
+    </a>
+
+  </div>
+
+  <script>
+    const form = document.getElementById("applicationForm");
+    const message = document.getElementById("message");
+
+    form.addEventListener("submit", function(event) {
+
+      event.preventDefault();
+
+      const discord = document.getElementById("discord").value;
+      const realName = document.getElementById("realName").value;
+      const gameName = document.getElementById("gameName").value;
+      const gameId = document.getElementById("gameId").value;
+      const age = document.getElementById("age").value;
+      const reason = document.getElementById("reason").value;
+
+      console.log({
+        discord,
+        realName,
+        gameName,
+        gameId,
+        age,
+        reason
+      });
+
+      message.className = "success";
+      message.innerHTML =
+        "✓ Aplicația a fost completată cu succes!";
+
+      form.reset();
+
+    });
+  </script>
+
+</body>
+</html>
